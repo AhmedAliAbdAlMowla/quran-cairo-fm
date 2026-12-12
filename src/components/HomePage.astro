@@ -1,0 +1,61 @@
+---
+import Player from './Player.astro';
+import AboutSection from './AboutSection.astro';
+
+export interface Props {
+  lang: 'ar' | 'en';
+}
+
+const { lang } = Astro.props;
+
+const text = {
+  ar: {
+    tag: 'موقع مستقل غير رسمي',
+    switchHref: '/en/',
+    switchLabel: 'English',
+    switchLang: 'en',
+    title: 'إذاعة القرآن الكريم',
+    lead: 'من القاهرة — استمع إلى البث المباشر من المتصفح',
+    credit: 'تطوير:',
+  },
+  en: {
+    tag: 'Independent, unofficial site',
+    switchHref: '/',
+    switchLabel: 'العربية',
+    switchLang: 'ar',
+    title: 'Holy Quran Radio',
+    lead: 'From Cairo — listen to the live stream in your browser',
+    credit: 'Developed by:',
+  },
+};
+
+const t = text[lang];
+---
+
+<div class="wrap">
+  <nav class="site-nav">
+    <span class="tag">{t.tag}</span>
+    <a href={t.switchHref} lang={t.switchLang} hreflang={t.switchLang}>{t.switchLabel}</a>
+  </nav>
+
+  <div class="sheet">
+    <div class="frame">
+      <span class="corner corner-1"></span><span class="corner corner-2"></span>
+
+      <header>
+        <div class="cartouche"><h1>{t.title}</h1></div>
+        <p class="lead">{t.lead}</p>
+      </header>
+
+      <Player lang={lang} />
+
+      <div class="divider" aria-hidden="true">۞</div>
+
+      <AboutSection lang={lang} />
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    {t.credit} <a href="https://engahmedali.dev/" target="_blank" rel="noopener">Ahmed Ali</a>
+  </footer>
+</div>
