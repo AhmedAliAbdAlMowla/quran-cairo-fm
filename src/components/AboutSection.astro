@@ -1,0 +1,138 @@
+---
+export interface Props {
+  lang: 'ar' | 'en';
+}
+
+const { lang } = Astro.props;
+
+// This is an unofficial site. Keep this text to what the site itself does:
+// no facts about the station (history, frequencies, reciters, programmes).
+const content = {
+  ar: {
+    aboutTitle: 'عن هذا الموقع',
+    about: [
+      'هذا موقع مستقل غير رسمي يتيح الاستماع إلى البث المباشر لإذاعة القرآن الكريم من القاهرة عبر الإنترنت.',
+      'الموقع غير تابع للإذاعة ولا لأي جهة رسمية.',
+    ],
+    listenTitle: 'كيف تستمع',
+    listen: [
+      'اضغط زر التشغيل أعلى الصفحة لبدء البث. يعمل الموقع من المتصفح مباشرة على الهاتف أو الحاسوب، دون تسجيل ودون تحميل تطبيق.',
+      'يتيح المشغّل التحكم في مستوى الصوت، ومؤقت نوم يوقف التشغيل تلقائياً بعد مدة من 5 إلى 60 دقيقة، وزراً لمشاركة رابط الموقع.',
+    ],
+    faqTitle: 'الأسئلة الشائعة',
+    faq: [
+      {
+        q: 'هل هذا الموقع الرسمي لإذاعة القرآن الكريم؟',
+        a: 'لا. هذا موقع مستقل غير رسمي، وغير تابع للإذاعة ولا لأي جهة رسمية.',
+      },
+      {
+        q: 'كيف أبدأ الاستماع؟',
+        a: 'اضغط زر التشغيل في أعلى الصفحة.',
+      },
+      {
+        q: 'هل أحتاج إلى تسجيل أو تطبيق؟',
+        a: 'لا. يعمل الموقع من المتصفح مباشرة دون تسجيل.',
+      },
+      {
+        q: 'كيف أستخدم مؤقت النوم؟',
+        a: 'اضغط أيقونة الساعة في المشغّل واختر مدة من 5 إلى 60 دقيقة، وسيتوقف التشغيل تلقائياً عند انتهائها.',
+      },
+    ],
+  },
+  en: {
+    aboutTitle: 'About This Site',
+    about: [
+      'This is an independent, unofficial site for listening to the live stream of Holy Quran Radio from Cairo online.',
+      'It is not affiliated with the station or with any official body.',
+    ],
+    listenTitle: 'How to Listen',
+    listen: [
+      'Press the play button at the top of the page to start the stream. The site works directly in the browser on a phone or computer, with no sign-up and no app to download.',
+      'The player has a volume control, a sleep timer that stops playback automatically after 5 to 60 minutes, and a button to share the site\'s link.',
+    ],
+    faqTitle: 'Frequently Asked Questions',
+    faq: [
+      {
+        q: 'Is this the official website of Holy Quran Radio?',
+        a: 'No. This is an independent, unofficial site. It is not affiliated with the station or with any official body.',
+      },
+      {
+        q: 'How do I start listening?',
+        a: 'Press the play button at the top of the page.',
+      },
+      {
+        q: 'Do I need to sign up or install an app?',
+        a: 'No. The site works directly in the browser with no sign-up.',
+      },
+      {
+        q: 'How do I use the sleep timer?',
+        a: 'Tap the clock icon in the player and choose a duration from 5 to 60 minutes. Playback stops automatically when the time is up.',
+      },
+    ],
+  },
+};
+
+const t = content[lang];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: lang,
+  mainEntity: t.faq.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+---
+
+<section class="glass-panel about-panel">
+  <h2>{t.aboutTitle}</h2>
+  {t.about.map((p) => <p>{p}</p>)}
+</section>
+
+<section class="glass-panel about-panel">
+  <h2>{t.listenTitle}</h2>
+  {t.listen.map((p) => <p>{p}</p>)}
+</section>
+
+<section class="glass-panel about-panel">
+  <h2>{t.faqTitle}</h2>
+  {t.faq.map(({ q, a }) => (
+    <>
+      <h3>{q}</h3>
+      <p>{a}</p>
+    </>
+  ))}
+</section>
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+
+<style>
+  .about-panel {
+    text-align: start;
+    line-height: 1.8;
+  }
+
+  .about-panel h2 {
+    font-size: 1.25rem;
+    color: var(--primary-light);
+    margin-bottom: var(--space-md);
+  }
+
+  .about-panel h3 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-xs);
+  }
+
+  .about-panel p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+
+  .about-panel p + p {
+    margin-top: var(--space-md);
+  }
+</style>

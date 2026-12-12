@@ -3,10 +3,21 @@ import Layout from '../layouts/Layout.astro';
 import ModernRadioPlayer from '../components/ModernRadioPlayer.astro';
 import ModernControlButtons from '../components/ModernControlButtons.astro';
 import SimpleLangSwitcher from '../components/SimpleLangSwitcher.astro';
-import LoadingScreen from '../components/LoadingScreen.astro';
+import AboutSection from '../components/AboutSection.astro';
 
-const title = "إذاعة القرآن الكريم من القاهرة - بث مباشر 24/7";
-const description = "استمع إلى بث مباشر لإذاعة القرآن الكريم من القاهرة على مدار الساعة. تلاوات خاشعة من كبار القراء، مجاناً وبجودة عالية من أي مكان في العالم.";
+const title = "إذاعة القرآن الكريم من القاهرة بث مباشر - مشغّل مستقل";
+const description = "موقع مستقل غير رسمي للاستماع إلى البث المباشر لإذاعة القرآن الكريم من القاهرة عبر الإنترنت، من المتصفح مباشرة دون تسجيل أو تطبيق، مع مؤقت نوم وتحكم في الصوت.";
+
+// Describes this website only. The site is an independent player, not the station.
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://qurancairofm.com/#website',
+  name: 'إذاعة القرآن الكريم من القاهرة',
+  url: 'https://qurancairofm.com/',
+  inLanguage: 'ar',
+  description,
+};
 ---
 
 <Layout title={title} description={description} lang="ar" dir="rtl">
@@ -24,81 +35,8 @@ const description = "استمع إلى بث مباشر لإذاعة القرآن
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <!-- Structured Data -->
-    <script type="application/ld+json" is:inline>
-    [
-      {
-        "@context": "https://schema.org",
-        "@type": "RadioStation",
-        "@id": "https://qurancairofm.com/#radiostation",
-        "name": "إذاعة القرآن الكريم من القاهرة",
-        "alternateName": "Egypt Quran Radio Cairo",
-        "url": "https://qurancairofm.com/",
-        "logo": "https://qurancairofm.com/images/mosque.png",
-        "image": "https://qurancairofm.com/images/mosque.png",
-        "description": "بث مباشر لإذاعة القرآن الكريم من القاهرة على مدار الساعة، تلاوات خاشعة من كبار القراء.",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Cairo",
-            "addressCountry": "EG"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 30.0444,
-            "longitude": 31.2357
-        },
-        "areaServed": {
-            "@type": "GeoShape",
-            "name": "Worldwide"
-        },
-        "inLanguage": ["ar", "en"],
-        "potentialAction": {
-            "@type": "ListenAction",
-            "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://qurancairofm.com/",
-                "actionPlatform": [
-                    "http://schema.org/DesktopWebPlatform",
-                    "http://schema.org/MobileWebPlatform",
-                    "http://schema.org/IOSPlatform",
-                    "http://schema.org/AndroidPlatform"
-                ]
-            },
-            "expectsAcceptanceOf": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "eligibleRegion": {
-                    "@type": "Place",
-                    "name": "Worldwide"
-                }
-            }
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [{
-            "@type": "ListItem",
-            "position": 1,
-            "name": "الرئيسية",
-            "item": "https://qurancairofm.com/"
-        }]
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://qurancairofm.com/#website",
-        "name": "إذاعة القرآن الكريم من القاهرة",
-        "url": "https://qurancairofm.com/",
-        "inLanguage": "ar",
-        "publisher": { "@id": "https://qurancairofm.com/#radiostation" }
-      }
-    ]
-    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} />
   </Fragment>
-
-  <!-- Loading Screen -->
-  <LoadingScreen lang="ar" />
 
   <!-- Simple Language Switcher -->
   <SimpleLangSwitcher currentLang="ar" />
@@ -163,6 +101,8 @@ const description = "استمع إلى بث مباشر لإذاعة القرآن
       </div>
     </div>
 
+    <!-- About / FAQ content -->
+    <AboutSection lang="ar" />
   </div>
 
   <!-- Enhanced Floating Particles -->

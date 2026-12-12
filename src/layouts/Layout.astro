@@ -8,14 +8,18 @@ export interface Props {
   description?: string;
   lang?: string;
   dir?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
-  description = "استمع إلى بث مباشر لإذاعة القرآن الكريم من القاهرة. تلاوات خاشعة على مدار الساعة من كبار القراء. استمع للقرآن الكريم أونلاين مجاناً بجودة عالية.",
+  description = "موقع مستقل غير رسمي للاستماع إلى البث المباشر لإذاعة القرآن الكريم من القاهرة عبر الإنترنت، من المتصفح مباشرة دون تسجيل أو تطبيق، مع مؤقت نوم وتحكم في الصوت.",
   lang = "ar",
-  dir = "rtl"
+  dir = "rtl",
+  noindex = false
 } = Astro.props;
+
+const siteName = lang === "ar" ? "إذاعة القرآن الكريم من القاهرة" : "Holy Quran Radio from Cairo";
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -28,37 +32,35 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
 
     <!-- Resource Hints for Performance -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="dns-prefetch" href="https://n01.radiojar.com" />
     <link rel="dns-prefetch" href="https://n06.radiojar.com" />
 
     <!-- Primary Meta Tags -->
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="author" content="إذاعة القرآن الكريم من القاهرة" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
     <meta name="language" content={lang === "ar" ? "Arabic" : "English"} />
     <meta http-equiv="Content-Language" content={lang} />
     <meta name="format-detection" content="telephone=no" />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="music.radio_station" />
+    <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://qurancairofm.com/images/mosque.png" />
-    <meta property="og:image:width" content="800" />
-    <meta property="og:image:height" content="800" />
+    <meta property="og:image" content="https://qurancairofm.com/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={title} />
     <meta property="og:locale" content={lang === "ar" ? "ar_EG" : "en_US"} />
-    <meta property="og:site_name" content="إذاعة القرآن الكريم من القاهرة" />
+    <meta property="og:site_name" content={siteName} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://qurancairofm.com/images/mosque.png" />
+    <meta name="twitter:image" content="https://qurancairofm.com/images/og-image.jpg" />
     <meta name="twitter:image:alt" content={title} />
 
     <!-- Canonical URL -->
