@@ -197,7 +197,7 @@ body {
     max-width: 560px;
     width: 100%;
     z-index: var(--z-glass);
-    animation: fade-in-up 0.8s var(--ease-spring) forwards;
+    animation: fade-in-up 0.8s var(--ease-spring);
 }
 
 @keyframes fade-in-up {

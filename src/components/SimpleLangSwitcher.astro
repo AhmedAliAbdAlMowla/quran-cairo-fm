@@ -63,6 +63,7 @@ const buttonText = isArabic ? 'English' : 'العربية';
   /* Responsive */
   @media (max-width: 768px) {
     .simple-lang-switcher {
+      position: absolute;
       top: 15px;
       right: 15px;
     }
@@ -75,6 +76,29 @@ const buttonText = isArabic ? 'English' : 'العربية';
     .simple-lang-btn {
       padding: 8px 16px;
       font-size: 0.813rem;
+    }
+  }
+
+  /* Phones: sit in the page flow above the header so it never overlaps it */
+  @media (max-width: 600px) {
+    .simple-lang-switcher {
+      position: static;
+      display: flex;
+      margin-bottom: 12px;
+    }
+
+    /* Right side in both languages, as on wider screens */
+    .simple-lang-btn {
+      margin-left: auto;
+    }
+  }
+
+  /* Touch Device Optimizations */
+  @media (pointer: coarse) {
+    .simple-lang-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
     }
   }
 </style>
