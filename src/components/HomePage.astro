@@ -10,19 +10,19 @@ const { lang } = Astro.props;
 
 const text = {
   ar: {
-    tag: 'موقع مستقل غير رسمي',
     switchHref: '/en/',
     switchLabel: 'English',
     switchLang: 'en',
+    sticker: 'تصميم جديد',
     title: 'إذاعة القرآن الكريم',
     lead: 'من القاهرة — استمع إلى البث المباشر من المتصفح',
     credit: 'تطوير:',
   },
   en: {
-    tag: 'Independent, unofficial site',
     switchHref: '/',
     switchLabel: 'العربية',
     switchLang: 'ar',
+    sticker: 'New design',
     title: 'Holy Quran Radio',
     lead: 'From Cairo — listen to the live stream in your browser',
     credit: 'Developed by:',
@@ -33,14 +33,14 @@ const t = text[lang];
 ---
 
 <div class="wrap">
-  <nav class="site-nav">
-    <span class="tag">{t.tag}</span>
-    <a href={t.switchHref} lang={t.switchLang} hreflang={t.switchLang}>{t.switchLabel}</a>
-  </nav>
-
   <div class="sheet">
     <div class="frame">
       <span class="corner corner-1"></span><span class="corner corner-2"></span>
+
+      <nav class="lang-row">
+        <span class="sticker"><span>{t.sticker}</span></span>
+        <a class="lang-link" href={t.switchHref} lang={t.switchLang} hreflang={t.switchLang}>{t.switchLabel}</a>
+      </nav>
 
       <header>
         <div class="cartouche"><h1>{t.title}</h1></div>
