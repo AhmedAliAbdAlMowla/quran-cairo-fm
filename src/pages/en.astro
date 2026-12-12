@@ -3,10 +3,21 @@ import Layout from '../layouts/Layout.astro';
 import ModernRadioPlayer from '../components/ModernRadioPlayer.astro';
 import ModernControlButtons from '../components/ModernControlButtons.astro';
 import SimpleLangSwitcher from '../components/SimpleLangSwitcher.astro';
-import LoadingScreen from '../components/LoadingScreen.astro';
+import AboutSection from '../components/AboutSection.astro';
 
-const title = "Holy Quran Radio from Cairo - Live 24/7 Stream";
-const description = "Listen to the Holy Quran Radio from Cairo live, 24/7. Heartfelt recitations by renowned reciters, free and in high quality from anywhere in the world.";
+const title = "Holy Quran Radio from Cairo Live - Independent Player";
+const description = "An independent, unofficial player for listening to the live stream of Holy Quran Radio from Cairo online. Works in your browser with no sign-up or app.";
+
+// Describes this website only. The site is an independent player, not the station.
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://qurancairofm.com/#website',
+  name: 'Holy Quran Radio from Cairo',
+  url: 'https://qurancairofm.com/',
+  inLanguage: 'en',
+  description,
+};
 ---
 
 <Layout title={title} description={description} lang="en" dir="ltr">
@@ -24,81 +35,8 @@ const description = "Listen to the Holy Quran Radio from Cairo live, 24/7. Heart
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <!-- Structured Data -->
-    <script type="application/ld+json" is:inline>
-    [
-      {
-        "@context": "https://schema.org",
-        "@type": "RadioStation",
-        "@id": "https://qurancairofm.com/#radiostation",
-        "name": "Holy Quran Radio from Cairo",
-        "alternateName": "إذاعة القرآن الكريم من القاهرة",
-        "url": "https://qurancairofm.com/",
-        "logo": "https://qurancairofm.com/images/mosque.png",
-        "image": "https://qurancairofm.com/images/mosque.png",
-        "description": "Live 24/7 broadcast of the Holy Quran Radio from Cairo, with heartfelt recitations by renowned reciters.",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Cairo",
-            "addressCountry": "EG"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 30.0444,
-            "longitude": 31.2357
-        },
-        "areaServed": {
-            "@type": "GeoShape",
-            "name": "Worldwide"
-        },
-        "inLanguage": ["ar", "en"],
-        "potentialAction": {
-            "@type": "ListenAction",
-            "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://qurancairofm.com/en/",
-                "actionPlatform": [
-                    "http://schema.org/DesktopWebPlatform",
-                    "http://schema.org/MobileWebPlatform",
-                    "http://schema.org/IOSPlatform",
-                    "http://schema.org/AndroidPlatform"
-                ]
-            },
-            "expectsAcceptanceOf": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "eligibleRegion": {
-                    "@type": "Place",
-                    "name": "Worldwide"
-                }
-            }
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [{
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://qurancairofm.com/en/"
-        }]
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://qurancairofm.com/#website",
-        "name": "Holy Quran Radio from Cairo",
-        "url": "https://qurancairofm.com/",
-        "inLanguage": "en",
-        "publisher": { "@id": "https://qurancairofm.com/#radiostation" }
-      }
-    ]
-    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} />
   </Fragment>
-
-  <!-- Loading Screen -->
-  <LoadingScreen lang="en" />
 
   <!-- Simple Language Switcher -->
   <SimpleLangSwitcher currentLang="en" />
@@ -162,6 +100,9 @@ const description = "Listen to the Holy Quran Radio from Cairo live, 24/7. Heart
         <span class="network-text">Excellent Connection</span>
       </div>
     </div>
+
+    <!-- About / FAQ content -->
+    <AboutSection lang="en" />
   </div>
 
   <!-- Enhanced Floating Particles -->

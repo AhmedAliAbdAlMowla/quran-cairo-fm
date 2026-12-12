@@ -125,7 +125,7 @@ const isRTL = lang === "ar";
 <div class="timer-modal" id="timerModal" style="display: none;">
   <div class="timer-modal-content">
     <div class="timer-modal-header">
-      <h3 class="timer-modal-title">{isRTL ? "مؤقت النوم" : "Sleep Timer"}</h3>
+      <h2 class="timer-modal-title">{isRTL ? "مؤقت النوم" : "Sleep Timer"}</h2>
       <button class="timer-modal-close" id="timerModalClose" aria-label={isRTL ? "إغلاق" : "Close"}>
         <svg viewBox="0 0 24 24" width="20" height="20">
           <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"/>
@@ -380,14 +380,28 @@ const isRTL = lang === "ar";
     width: 100px;
   }
 
+  /* The input is as tall as its handle so the wrapper's overflow never clips it;
+     the visible 4px track is drawn by the track pseudo-elements. */
   .volume-slider-modern {
+    display: block;
     width: 100px;
-    height: 4px;
+    height: 16px;
     -webkit-appearance: none;
     appearance: none;
+    background: transparent;
+    outline: none;
+  }
+
+  .volume-slider-modern::-webkit-slider-runnable-track {
+    height: 4px;
     background: var(--glass-bg-4);
     border-radius: 2px;
-    outline: none;
+  }
+
+  .volume-slider-modern::-moz-range-track {
+    height: 4px;
+    background: var(--glass-bg-4);
+    border-radius: 2px;
   }
 
   .volume-slider-modern::-webkit-slider-thumb {
@@ -395,6 +409,7 @@ const isRTL = lang === "ar";
     appearance: none;
     width: 16px;
     height: 16px;
+    margin-top: -6px; /* centre the handle on the 4px track */
     background: var(--primary-color);
     border-radius: 50%;
     cursor: pointer;
@@ -749,6 +764,30 @@ const isRTL = lang === "ar";
 
     .timer-option-time {
       font-size: 1.25rem;
+    }
+  }
+
+  /* Touch Device Optimizations */
+  @media (pointer: coarse) {
+    .volume-btn, .speed-btn, .timer-btn, .timer-modal-close {
+      min-width: 48px;
+      min-height: 48px;
+    }
+
+    /* 48px-tall touch area along the slider, and a larger handle */
+    .volume-slider-modern {
+      height: 48px;
+    }
+
+    .volume-slider-modern::-webkit-slider-thumb {
+      width: 24px;
+      height: 24px;
+      margin-top: -10px;
+    }
+
+    .volume-slider-modern::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
     }
   }
 </style>

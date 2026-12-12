@@ -23,6 +23,20 @@
     color: rgba(255, 255, 255, 0.6);
 }
 
+/* Touch devices: 48px tap area around the credit link without changing how it looks */
+@media (pointer: coarse) {
+    .dev-credit {
+        display: flex;
+    }
+
+    .dev-link {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        margin: -15px 0;
+    }
+}
+
 /* Language Switcher */
 .lang-switcher {
     position: fixed;
@@ -856,6 +870,12 @@ body {
         gap: 20px;
     }
 
+    .dev-credit {
+        position: static;
+        width: fit-content;
+        margin: 15px auto 0;
+    }
+
     .glass-panel {
         padding: 25px;
     }
@@ -900,7 +920,7 @@ body {
         min-height: 100vh;
         min-height: 100dvh; /* Dynamic viewport height */
         min-height: -webkit-fill-available; /* iOS Safari fix */
-        height: calc(var(--vh, 1vh) * 100);
+        min-height: calc(var(--vh, 1vh) * 100);
         margin: 0;
         padding: 15px 10px;
         overscroll-behavior-y: auto;
@@ -1247,11 +1267,6 @@ body {
 
     /* Developer credit - mobile optimized */
     .dev-credit {
-        position: fixed;
-        bottom: 5px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 100;
         padding: 5px 10px;
         background: rgba(0, 0, 0, 0.5);
         border-radius: 12px;
@@ -1474,10 +1489,6 @@ body {
         font-size: 0.65rem;
     }
 
-    .status-text {
-        font-size: 0.45rem;
-    }
-
     /* Compact volume */
     .volume-control {
         height: 20px;
@@ -1589,7 +1600,7 @@ body {
         min-height: calc(100vh - 18px);
         min-height: calc(100dvh - 18px);
         margin: 0 auto 18px auto;
-        padding: 33px 6px 6px 6px;
+        padding: 6px;
         gap: 3px;
     }
 
@@ -1679,7 +1690,7 @@ body {
         min-height: calc(100vh - 16px);
         min-height: calc(100dvh - 16px);
         margin: 0 auto 16px auto;
-        padding: 30px 5px 5px 5px;
+        padding: 5px;
         gap: 2px;
     }
 

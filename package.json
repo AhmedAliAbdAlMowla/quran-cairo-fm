@@ -9,11 +9,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.3",
-    "astro": "^5.15.9",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1",
     "howler": "^2.2.4"
   },
   "devDependencies": {
-    "terser": "^5.46.0"
+    "terser": "^5.51.4"
   }
 }
