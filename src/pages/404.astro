@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="الصفحة غير موجودة - إذاعة القرآن الكريم من القاهرة"
+  description="الصفحة التي تبحث عنها غير موجودة. Page not found."
+  noindex
+>
+  <div class="wrap">
+    <div class="sheet">
+      <div class="frame not-found">
+        <span class="corner corner-1"></span><span class="corner corner-2"></span>
+        <div class="cartouche"><h1>الصفحة غير موجودة</h1></div>
+        <p class="lead" lang="en" dir="ltr">Page not found</p>
+        <p class="not-found-links">
+          <a href="/">العودة إلى البث المباشر</a>
+          <a href="/en/" lang="en" dir="ltr">Back to the live stream</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .not-found {
+    text-align: center;
+  }
+
+  .not-found-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+</style>
