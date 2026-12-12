@@ -1,7 +1,5 @@
 ---
-import '../styles/style-enhanced.css';
-import '../styles/style.css';
-import '../styles/style-rtl.css';
+import '../styles/site.css';
 
 export interface Props {
   title: string;
@@ -78,7 +76,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#1a4d2e" />
+    <meta name="theme-color" content="#f4ecdb" />
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-307PMYXGRE"></script>
@@ -106,20 +104,21 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 <style>
   .skip-link {
     position: absolute;
-    top: -40px;
+    top: 0;
+    transform: translateY(-120%);
     left: 0;
-    background: var(--primary-color, #22c55e);
-    color: white;
+    background: var(--green);
+    color: var(--paper);
     padding: 8px 16px;
     text-decoration: none;
     font-weight: 600;
     border-radius: 0 0 4px 0;
     z-index: 100;
-    transition: top 0.2s ease;
+    transition: transform 0.2s ease;
   }
 
   .skip-link:focus {
-    top: 0;
+    transform: none;
   }
 
   [dir="rtl"] .skip-link {

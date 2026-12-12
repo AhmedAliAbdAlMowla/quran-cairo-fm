@@ -7,20 +7,17 @@ import Layout from '../layouts/Layout.astro';
   description="الصفحة التي تبحث عنها غير موجودة. Page not found."
   noindex
 >
-  <div class="background-gradient">
-    <div class="gradient-orb orb-1"></div>
-    <div class="gradient-orb orb-2"></div>
-    <div class="gradient-orb orb-3"></div>
-  </div>
-
-  <div class="glass-container">
-    <div class="glass-panel not-found">
-      <h1 class="glass-title">الصفحة غير موجودة</h1>
-      <p class="subtitle" lang="en" dir="ltr">Page not found</p>
-      <p class="not-found-links">
-        <a href="/">العودة إلى البث المباشر</a>
-        <a href="/en/" lang="en" dir="ltr">Back to the live stream</a>
-      </p>
+  <div class="wrap">
+    <div class="sheet">
+      <div class="frame not-found">
+        <span class="corner corner-1"></span><span class="corner corner-2"></span>
+        <div class="cartouche"><h1>الصفحة غير موجودة</h1></div>
+        <p class="lead" lang="en" dir="ltr">Page not found</p>
+        <p class="not-found-links">
+          <a href="/">العودة إلى البث المباشر</a>
+          <a href="/en/" lang="en" dir="ltr">Back to the live stream</a>
+        </p>
+      </div>
     </div>
   </div>
 </Layout>
@@ -33,11 +30,6 @@ import Layout from '../layouts/Layout.astro';
   .not-found-links {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
-    margin-top: var(--space-xl);
-  }
-
-  .not-found-links a {
-    color: var(--primary-light);
+    gap: 8px;
   }
 </style>

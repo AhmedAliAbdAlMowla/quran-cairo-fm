@@ -1,0 +1,468 @@
+---
+export interface Props {
+  lang: 'ar' | 'en';
+}
+
+const { lang } = Astro.props;
+
+const strings = {
+  ar: {
+    live: 'مباشر',
+    nowTitle: 'البث المباشر',
+    play: 'تشغيل',
+    pause: 'إيقاف',
+    volume: 'مستوى الصوت',
+    refresh: 'تحديث البث',
+    share: 'مشاركة الرابط',
+    timerTitle: 'مؤقت النوم',
+    timerHint: 'اختر المدة الزمنية لإيقاف التشغيل تلقائياً',
+    timerOff: 'بدون',
+    minShort: 'د',
+    minutes: 'دقيقة',
+    // Used by the client script
+    ready: 'جاهز للتشغيل — اضغط الزر للاستماع',
+    loading: 'جارٍ التحميل…',
+    playing: 'جارٍ التشغيل…',
+    paused: 'متوقف — اضغط الزر للاستماع',
+    error: 'تعذّر تشغيل البث — جرّب زر التحديث',
+    timerLeft: 'يتوقف التشغيل بعد {t}',
+    timerSet: 'تم ضبط المؤقت على {m} دقيقة',
+    timerCancelled: 'تم إلغاء المؤقت',
+    timerExpired: 'انتهى المؤقت - تم إيقاف التشغيل',
+    linkCopied: 'تم نسخ رابط الموقع',
+    shortcuts: 'اختصارات لوحة المفاتيح: مسافة = تشغيل/إيقاف، ↑↓ = الصوت',
+    shareTitle: 'إذاعة القرآن الكريم من القاهرة',
+    shareText: 'استمع إلى البث المباشر من المتصفح',
+    offline: 'غير متصل',
+    netExcellent: 'اتصال ممتاز',
+    netGood: 'اتصال جيد',
+    netSlow: 'اتصال بطيء',
+    netConnected: 'متصل',
+  },
+  en: {
+    live: 'LIVE',
+    nowTitle: 'Live stream',
+    play: 'Play',
+    pause: 'Pause',
+    volume: 'Volume',
+    refresh: 'Refresh stream',
+    share: 'Share link',
+    timerTitle: 'Sleep timer',
+    timerHint: 'Choose a duration to stop playback automatically',
+    timerOff: 'Off',
+    minShort: 'min',
+    minutes: 'minutes',
+    ready: 'Ready — press the button to listen',
+    loading: 'Loading…',
+    playing: 'Now playing…',
+    paused: 'Paused — press the button to listen',
+    error: 'Could not play the stream — try Refresh',
+    timerLeft: 'Playback stops in {t}',
+    timerSet: 'Timer set for {m} minutes',
+    timerCancelled: 'Timer cancelled',
+    timerExpired: 'Sleep timer expired - playback stopped',
+    linkCopied: 'Link copied',
+    shortcuts: 'Keyboard shortcuts: Space = Play/Pause, ↑↓ = Volume',
+    shareTitle: 'Holy Quran Radio from Cairo',
+    shareText: 'Listen to the live stream in your browser',
+    offline: 'Offline',
+    netExcellent: 'Excellent connection',
+    netGood: 'Good connection',
+    netSlow: 'Slow connection',
+    netConnected: 'Connected',
+  },
+};
+
+const t = strings[lang];
+const timerOptions = [5, 10, 15, 30, 45, 60];
+---
+
+<div class="player-block" data-player data-strings={JSON.stringify(t)}>
+  <div class="player">
+    <button class="play-btn" id="playBtn" type="button" aria-label={t.play}>
+      <svg class="ic-play" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      <svg class="ic-pause" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/></svg>
+    </button>
+
+    <div class="now">
+      <span class="live"><i></i> {t.live}</span>
+      <div class="now-title">{t.nowTitle}</div>
+      <p class="state" id="playerState" aria-live="polite">{t.ready}</p>
+      <div class="wave" aria-hidden="true">
+        {Array.from({ length: 30 }, () => <span></span>)}
+      </div>
+      <div class="volume">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        <input type="range" id="volume" min="0" max="100" value="80" aria-label={t.volume} />
+      </div>
+    </div>
+
+    <audio id="audio" preload="none">
+      <source src="https://n01.radiojar.com/8s5u5tpdtwzuv?rj-ttl=5&rj-tok=AAABmXK3CA0AlLPRdfTei-KzcQ" type="audio/mpeg" />
+      <source src="https://n06.radiojar.com/8s5u5tpdtwzuv?rj-ttl=5&rj-tok=AAABmXITLbUAnkhYRNoalMnuuw" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <div class="toolbar">
+    <button class="tool" id="refreshBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+      {t.refresh}
+    </button>
+    <button class="tool" id="shareBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7a3.2 3.2 0 0 0 0-1.39l7.05-4.11A2.99 2.99 0 0 0 21 5a3 3 0 1 0-5.91.7L8.04 9.81A3 3 0 1 0 6 15c.79 0 1.5-.31 2.04-.81l7.12 4.16a2.92 2.92 0 1 0 2.84-2.27z"/></svg>
+      {t.share}
+    </button>
+  </div>
+
+  <section class="timer" aria-labelledby="timerTitle">
+    <div class="timer-head">
+      <h2 id="timerTitle">{t.timerTitle}</h2>
+      <span id="timerHint" aria-live="polite">{t.timerHint}</span>
+    </div>
+    <div class="seg" role="group" aria-labelledby="timerTitle">
+      <button type="button" class="seg-btn" data-minutes="0" aria-pressed="true">{t.timerOff}</button>
+      {timerOptions.map((m) => (
+        <button type="button" class="seg-btn" data-minutes={m} aria-pressed="false" aria-label={`${m} ${t.minutes}`}>{m} {t.minShort}</button>
+      ))}
+    </div>
+  </section>
+
+  <div class="status">
+    <i class="net-dot" id="netDot"></i><span id="netText">{t.netExcellent}</span>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<style>
+  .player {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 22px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--paper-hi), #f8f1e2);
+  }
+
+  .play-btn {
+    width: 104px; height: 104px; border-radius: 50%; border: 0;
+    display: grid; place-items: center; cursor: pointer;
+    background: var(--green); color: var(--paper);
+    box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--rule), 0 14px 26px -12px rgba(31, 95, 67, .7);
+    transition: background .2s, transform .15s;
+  }
+  .play-btn:hover { background: var(--green-hi); }
+  .play-btn:active { transform: scale(.96); }
+  .play-btn:focus-visible { outline-offset: 10px; }
+  .ic-play { transform: translateX(3px); }
+  .ic-pause { display: none; }
+
+  .now { min-width: 0; }
+  .live {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 0 10px; border-radius: 4px;
+    font-size: .78rem; font-weight: 600;
+    color: var(--ink-soft); background: #efe5cf;
+  }
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .now-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
+  .state { color: var(--ink-soft); font-size: .92rem; }
+
+  .wave { display: flex; align-items: center; gap: 3px; height: 28px; margin-top: 10px; }
+  .wave span { flex: 1; max-width: 5px; height: 3px; border-radius: 3px; background: var(--rule); }
+
+  .volume { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: var(--ink-soft); }
+  .volume input { flex: 1; accent-color: var(--green); cursor: pointer; min-height: 24px; }
+
+  /* Active = the user pressed play and has not paused (includes buffering) */
+  .player-block.is-active .ic-play { display: none; }
+  .player-block.is-active .ic-pause { display: block; }
+  .player-block[data-state="playing"] .state { color: var(--green); }
+  .player-block[data-state="error"] .state { color: var(--live); }
+  .player-block[data-state="playing"] .live { color: #fff; background: var(--live); }
+  .player-block[data-state="playing"] .live i { animation: blink 1.4s infinite; }
+  .player-block[data-state="playing"] .wave span { background: var(--green); animation: wave 1.2s ease-in-out infinite; }
+  .player-block[data-state="loading"] .wave span { background: var(--copper); animation: wave 1.2s ease-in-out infinite; opacity: .5; }
+  /* Same specificity as the rules above and later, so these delays win over the shorthand */
+  .player-block .wave span:nth-child(3n)   { animation-delay: -.3s; }
+  .player-block .wave span:nth-child(3n+1) { animation-delay: -.7s; }
+  .player-block .wave span:nth-child(4n)   { animation-delay: -.5s; }
+  .player-block .wave span:nth-child(5n)   { animation-delay: -.9s; }
+
+  @keyframes wave { 0%, 100% { height: 3px } 50% { height: 26px } }
+  @keyframes blink { 50% { opacity: .3 } }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px dashed var(--rule);
+  }
+  .tool {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--rule); border-radius: 999px;
+    background: var(--paper); color: var(--ink);
+    font-weight: 500; font-size: .92rem; cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .tool svg { color: var(--copper); }
+  .tool:hover { border-color: var(--copper); background: #fff; }
+  .tool[data-busy] svg { animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(-360deg) } }
+
+  .timer {
+    margin-top: 16px; padding: 16px 18px;
+    border: 1px solid var(--rule); border-radius: var(--radius);
+    background: var(--paper-hi);
+  }
+  .timer-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .timer-head h2 { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; }
+  .timer-head span { font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .timer.is-set .timer-head span { color: var(--green); font-weight: 600; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg-btn {
+    min-width: 64px; min-height: 44px; padding: 0 12px;
+    display: grid; place-items: center;
+    border: 1px solid var(--rule); border-radius: 8px; background: transparent;
+    font-size: .9rem; cursor: pointer; transition: background .2s, border-color .2s, color .2s;
+  }
+  .seg-btn:hover { border-color: var(--copper); }
+  .seg-btn[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--paper); }
+  .seg-btn[data-minutes="0"] { color: var(--ink-soft); border-style: dashed; }
+  .seg-btn[data-minutes="0"][aria-pressed="true"] { color: var(--paper); border-style: solid; }
+
+  .status {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin-top: 14px; font-size: .85rem; color: var(--ink-soft);
+  }
+  .net-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-hi); }
+  .net-dot[data-level="slow"] { background: var(--copper); }
+  .net-dot[data-level="offline"] { background: #9a9a9a; }
+
+  .toast {
+    position: fixed; z-index: 50;
+    inset-inline: 16px; bottom: 20px;
+    margin-inline: auto; max-width: 420px; width: fit-content;
+    padding: 10px 18px; border-radius: 10px;
+    background: var(--ink); color: var(--paper);
+    font-size: .92rem; text-align: center;
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .4);
+    animation: toast-in .25s ease;
+  }
+  @keyframes toast-in { from { opacity: 0; transform: translateY(8px) } }
+
+  @media (max-width: 620px) {
+    .player { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    .now { width: 100%; }
+    .wave { justify-content: center; }
+    .toolbar { justify-content: center; }
+    .seg { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .seg-btn { min-width: 0; }
+  }
+</style>
+
+<script>
+  type Strings = Record<string, string>;
+  type State = 'ready' | 'loading' | 'playing' | 'paused' | 'error';
+
+  const root = document.querySelector<HTMLElement>('[data-player]')!;
+  const t: Strings = JSON.parse(root.dataset.strings || '{}');
+
+  const audio = document.getElementById('audio') as HTMLAudioElement;
+  const playBtn = document.getElementById('playBtn')!;
+  const stateText = document.getElementById('playerState')!;
+  const volume = document.getElementById('volume') as HTMLInputElement;
+  const refreshBtn = document.getElementById('refreshBtn')!;
+  const shareBtn = document.getElementById('shareBtn')!;
+  const timerSection = root.querySelector<HTMLElement>('.timer')!;
+  const timerHint = document.getElementById('timerHint')!;
+  const segButtons = root.querySelectorAll<HTMLButtonElement>('.seg-btn');
+  const netDot = document.getElementById('netDot')!;
+  const netText = document.getElementById('netText')!;
+  const toast = document.getElementById('toast')!;
+
+  audio.volume = Number(volume.value) / 100;
+
+  // ---- Playback state ----
+  function setState(state: State) {
+    root.dataset.state = state;
+    stateText.textContent = t[state];
+  }
+
+  function syncActive() {
+    const active = !audio.paused;
+    root.classList.toggle('is-active', active);
+    playBtn.setAttribute('aria-label', active ? t.pause : t.play);
+  }
+
+  function play() {
+    setState('loading');
+    audio.play().catch((err: DOMException) => {
+      // AbortError just means a newer load()/pause() interrupted this play() call
+      if (err.name !== 'AbortError') setState('error');
+      syncActive();
+    });
+  }
+
+  function togglePlay() {
+    if (audio.paused) play();
+    else audio.pause();
+  }
+
+  audio.addEventListener('play', syncActive);
+  audio.addEventListener('waiting', () => setState('loading'));
+  audio.addEventListener('playing', () => { setState('playing'); syncActive(); });
+  audio.addEventListener('pause', () => {
+    if (root.dataset.state !== 'error') setState('paused');
+    syncActive();
+  });
+  // With <source> children, a failed load fires "error" on the last <source>, not on <audio>
+  audio.querySelector('source:last-of-type')?.addEventListener('error', () => {
+    setState('error');
+    syncActive();
+  });
+
+  playBtn.addEventListener('click', togglePlay);
+
+  // ---- Volume ----
+  volume.addEventListener('input', () => {
+    audio.volume = Number(volume.value) / 100;
+  });
+
+  function changeVolume(delta: number) {
+    const next = Math.max(0, Math.min(100, Number(volume.value) + delta));
+    volume.value = String(next);
+    audio.volume = next / 100;
+  }
+
+  // ---- Refresh ----
+  refreshBtn.addEventListener('click', () => {
+    const wasPlaying = !audio.paused;
+    refreshBtn.setAttribute('data-busy', '');
+    audio.load();
+    if (wasPlaying) play();
+    else setState('ready');
+    syncActive();
+    setTimeout(() => refreshBtn.removeAttribute('data-busy'), 1000);
+  });
+
+  // ---- Share ----
+  shareBtn.addEventListener('click', async () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: t.shareTitle, text: t.shareText, url });
+      } catch {
+        // User cancelled the share sheet
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(t.linkCopied);
+    } catch {
+      // Clipboard not available (e.g. insecure context); nothing else to do
+    }
+  });
+
+  // ---- Sleep timer ----
+  let timerEnd = 0;
+  let timerTick: ReturnType<typeof setInterval> | null = null;
+
+  function markSelected(minutes: number) {
+    segButtons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.minutes) === minutes)));
+  }
+
+  function clearTimer() {
+    if (timerTick) clearInterval(timerTick);
+    timerTick = null;
+    timerEnd = 0;
+    timerSection.classList.remove('is-set');
+    timerHint.textContent = t.timerHint;
+    markSelected(0);
+  }
+
+  function renderRemaining() {
+    const left = Math.max(0, Math.round((timerEnd - Date.now()) / 1000));
+    const mm = Math.floor(left / 60);
+    const ss = String(left % 60).padStart(2, '0');
+    timerHint.textContent = t.timerLeft.replace('{t}', `${mm}:${ss}`);
+    if (left <= 0) {
+      audio.pause();
+      clearTimer();
+      showToast(t.timerExpired);
+    }
+  }
+
+  function startTimer(minutes: number) {
+    clearTimer();
+    timerEnd = Date.now() + minutes * 60 * 1000;
+    timerSection.classList.add('is-set');
+    markSelected(minutes);
+    renderRemaining();
+    timerTick = setInterval(renderRemaining, 1000);
+    showToast(t.timerSet.replace('{m}', String(minutes)));
+  }
+
+  segButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const minutes = Number(btn.dataset.minutes);
+      if (minutes > 0) {
+        startTimer(minutes);
+      } else if (timerTick) {
+        clearTimer();
+        showToast(t.timerCancelled);
+      }
+    });
+  });
+
+  // ---- Toast ----
+  let toastTimeout: ReturnType<typeof setTimeout> | null = null;
+  function showToast(message: string, duration = 3000) {
+    toast.textContent = message;
+    toast.hidden = false;
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => { toast.hidden = true; }, duration);
+  }
+
+  // ---- Keyboard shortcuts ----
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && e.target === document.body) {
+      e.preventDefault();
+      togglePlay();
+    }
+    if (e.code === 'ArrowUp') {
+      e.preventDefault();
+      changeVolume(5);
+    }
+    if (e.code === 'ArrowDown') {
+      e.preventDefault();
+      changeVolume(-5);
+    }
+    if (e.key === '?') {
+      showToast(t.shortcuts, 5000);
+    }
+  });
+
+  // ---- Connection status ----
+  function updateNetwork() {
+    let text = t.netConnected;
+    let level = 'ok';
+    if (!navigator.onLine) {
+      text = t.offline;
+      level = 'offline';
+    } else {
+      const type = (navigator as any).connection?.effectiveType;
+      if (type === '4g') text = t.netExcellent;
+      else if (type === '3g') text = t.netGood;
+      else if (type === '2g' || type === 'slow-2g') { text = t.netSlow; level = 'slow'; }
+    }
+    netText.textContent = text;
+    netDot.dataset.level = level;
+  }
+  window.addEventListener('online', updateNetwork);
+  window.addEventListener('offline', updateNetwork);
+  updateNetwork();
+</script>

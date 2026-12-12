@@ -35,7 +35,7 @@ const content = {
       },
       {
         q: 'كيف أستخدم مؤقت النوم؟',
-        a: 'اضغط أيقونة الساعة في المشغّل واختر مدة من 5 إلى 60 دقيقة، وسيتوقف التشغيل تلقائياً عند انتهائها.',
+        a: 'اختر مدة من 5 إلى 60 دقيقة من قسم «مؤقت النوم» أسفل المشغّل، وسيتوقف التشغيل تلقائياً عند انتهائها.',
       },
     ],
   },
@@ -66,7 +66,7 @@ const content = {
       },
       {
         q: 'How do I use the sleep timer?',
-        a: 'Tap the clock icon in the player and choose a duration from 5 to 60 minutes. Playback stops automatically when the time is up.',
+        a: 'Choose a duration from 5 to 60 minutes in the Sleep Timer section below the player. Playback stops automatically when the time is up.',
       },
     ],
   },
@@ -86,53 +86,55 @@ const faqSchema = {
 };
 ---
 
-<section class="glass-panel about-panel">
-  <h2>{t.aboutTitle}</h2>
-  {t.about.map((p) => <p>{p}</p>)}
-</section>
+<div class="content">
+  <section>
+    <h2>{t.aboutTitle}</h2>
+    <p>{t.about[0]}</p>
+    <p class="notice">{t.about[1]}</p>
+  </section>
 
-<section class="glass-panel about-panel">
-  <h2>{t.listenTitle}</h2>
-  {t.listen.map((p) => <p>{p}</p>)}
-</section>
+  <section>
+    <h2>{t.listenTitle}</h2>
+    {t.listen.map((p) => <p>{p}</p>)}
+  </section>
+</div>
 
-<section class="glass-panel about-panel">
+<section class="faq">
   <h2>{t.faqTitle}</h2>
   {t.faq.map(({ q, a }) => (
-    <>
-      <h3>{q}</h3>
+    <details>
+      <summary>{q}</summary>
       <p>{a}</p>
-    </>
+    </details>
   ))}
 </section>
 
 <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
 
 <style>
-  .about-panel {
-    text-align: start;
-    line-height: 1.8;
-  }
+  .content { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  h2 { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+  .content p { color: var(--ink-soft); }
+  .content p + p { margin-top: 8px; }
+  .notice { padding: 10px 14px; background: var(--tint); border-radius: 8px; color: var(--ink) !important; font-size: .95rem; }
 
-  .about-panel h2 {
-    font-size: 1.25rem;
-    color: var(--primary-light);
-    margin-bottom: var(--space-md);
+  .faq { margin-top: 30px; }
+  .faq h2 { text-align: center; margin-bottom: 8px; }
+  .faq details { border-top: 1px solid var(--rule); }
+  .faq details:last-child { border-bottom: 1px solid var(--rule); }
+  .faq summary {
+    list-style: none; cursor: pointer; padding: 14px 4px; font-weight: 600;
+    display: flex; gap: 12px; align-items: center;
   }
-
-  .about-panel h3 {
-    font-size: 1rem;
-    color: var(--text-primary);
-    margin-top: var(--space-lg);
-    margin-bottom: var(--space-xs);
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before {
+    content: ""; flex: none; width: 9px; height: 9px;
+    border: 2px solid var(--copper); transform: rotate(45deg); transition: background .2s;
   }
+  .faq details[open] summary::before { background: var(--copper); }
+  .faq details p { padding: 0 25px 14px; color: var(--ink-soft); }
 
-  .about-panel p {
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-  }
-
-  .about-panel p + p {
-    margin-top: var(--space-md);
+  @media (max-width: 620px) {
+    .content { grid-template-columns: 1fr; gap: 20px; }
   }
 </style>
